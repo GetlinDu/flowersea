@@ -15,14 +15,18 @@ The simulator follows standard continuous-variable Gaussian state conventions: $
 The end-to-end photonic apparatus comprises four cascaded stages across $4 + 4 = 8$ bosonic modes:
 
 1. **Four Continuous-Variable Squeezed Vacuum Inputs**:  
-   Each primary input mode $m \in \{1, 2, 3, 4\}$ is prepared in a single-mode squeezed vacuum state $\hat{S}_m(r_m e^{i\phi_m})\lvert 0\rangle$, with mean injected photon number $\langle \hat{n}_m \rangle = \sinh^2 r_m$.
+   Each primary input mode $m \in \lbrace 1, 2, 3, 4 \rbrace$ is prepared in a single-mode squeezed vacuum state $\hat{S}_m(r_m e^{i\phi_m})\lvert 0\rangle$, with mean injected photon number $\langle \hat{n}_m \rangle = \sinh^2 r_m$.
 2. **Four-Mode Universal Beam-Splitter Interferometer (Clements Mesh)**:  
    The four squeezed beams propagate through a 4-layer Clements linear-optical mesh composed of 6 tunable beam splitters $\text{BS}(\theta_i, \varphi_i)$, subject to end-to-end optical power transmittance and detection efficiency $\eta \in (0, 1]$.
 3. **Four 1-to-2 Split Single-Photon Detection Ports (Pseudo-PNR Threshold Array)**:  
    Each of the 4 interferometer output ports is mixed with an auxiliary vacuum mode on a balanced 50:50 beam splitter, fanning out into **8 threshold single-photon detectors** with POVM elements $\Pi_0 = \lvert 0\rangle\langle 0\rvert$ and $\Pi_1 = I - \lvert 0\rangle\langle 0\rvert$.
 4. **Truncation-Free Analytical Torontonian Distribution & Real-Time Sampling**:  
-   For any detector mode subset $S \subseteq \{0,\dots,7\}$, the joint zero-photon projection probability is obtained analytically from the principal submatrix of the Gaussian covariance matrix:
-   $$P(\mathbf{n}_S = \mathbf{0}) = \frac{1}{\sqrt{\det\!\left(\frac{\Sigma_S + I_{2\lvert S\rvert}}{2}\right)}}$$
+   For any detector mode subset $S \subseteq \lbrace 0,\dots,7 \rbrace$, the joint zero-photon projection probability is obtained analytically from the principal submatrix of the Gaussian covariance matrix:
+
+   $$
+   P(\mathbf{n}_S = \mathbf{0}) = \frac{1}{\sqrt{\det\left(\frac{\Sigma_S + I_{2\lvert S\rvert}}{2}\right)}}
+   $$
+
    Applying a Fast Möbius Transform (inclusion–exclusion principle) over all $2^8 = 256$ subsets yields the exact 256-pattern click distribution in `< 1 ms` with zero Fock-space truncation error, driving 60 FPS arcade combat in real time.
 
 ---
